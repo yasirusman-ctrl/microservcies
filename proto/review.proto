@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package review;
+
+service ReviewService {
+  rpc CreateReview(CreateReviewRequest) returns (ReviewReply);
+  rpc GetReviews(GetReviewsRequest) returns (ListReviewsReply);
+  rpc DeleteReview(DeleteReviewRequest) returns (Empty);
+}
+
+message Empty {}
+
+message CreateReviewRequest {
+  string product_id = 1;
+  string user_id = 2;
+  int32 rating = 3;
+  string title = 4;
+  string body = 5;
+}
+
+message GetReviewsRequest {
+  string product_id = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message DeleteReviewRequest {
+  string id = 1;
+  string user_id = 2;
+}
+
+message ReviewReply {
+  string id = 1;
+  string product_id = 2;
+  string user_id = 3;
+  string user_name = 4;
+  int32 rating = 5;
+  string title = 6;
+  string body = 7;
+  string created_at = 8;
+}
+
+message ListReviewsReply {
+  repeated ReviewReply reviews = 1;
+  double average_rating = 2;
+  int32 total = 3;
+  int32 page = 4;
+  int32 page_size = 5;
+}

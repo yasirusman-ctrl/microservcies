@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package inventory;
+
+service InventoryService {
+  rpc CheckStock(CheckStockRequest) returns (StockReply);
+  rpc DeductStock(DeductStockRequest) returns (StockReply);
+  rpc Restock(RestockRequest) returns (StockReply);
+  rpc GetInventoryLogs(GetInventoryLogsRequest) returns (InventoryLogsReply);
+}
+
+message Empty {}
+
+message CheckStockRequest {
+  string product_id = 1;
+}
+
+message DeductStockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+  string order_id = 3;
+}
+
+message RestockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message GetInventoryLogsRequest {
+  string product_id = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message StockReply {
+  string product_id = 1;
+  int32 available = 2;
+  int32 reserved = 3;
+  bool sufficient = 4;
+}
+
+message InventoryLog {
+  string id = 1;
+  string product_id = 2;
+  string change_type = 3;
+  int32 quantity = 4;
+  string reference_id = 5;
+  string created_at = 6;
+}
+
+message InventoryLogsReply {
+  repeated InventoryLog logs = 1;
+  int32 total = 2;
+}

@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package notification;
+
+service NotificationService {
+  rpc SendEmail(SendEmailRequest) returns (NotificationReply);
+  rpc SendSMS(SendSMSRequest) returns (NotificationReply);
+  rpc GetNotifications(GetNotificationsRequest) returns (ListNotificationsReply);
+  rpc MarkAsRead(MarkAsReadRequest) returns (Empty);
+}
+
+message Empty {}
+
+message SendEmailRequest {
+  string to = 1;
+  string subject = 2;
+  string body = 3;
+  string user_id = 4;
+}
+
+message SendSMSRequest {
+  string phone = 1;
+  string message = 2;
+  string user_id = 3;
+}
+
+message GetNotificationsRequest {
+  string user_id = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message MarkAsReadRequest {
+  string id = 1;
+}
+
+message NotificationReply {
+  string id = 1;
+  string user_id = 2;
+  string type = 3;
+  string channel = 4;
+  string recipient = 5;
+  string subject = 6;
+  string body = 7;
+  bool read = 8;
+  string created_at = 9;
+}
+
+message ListNotificationsReply {
+  repeated NotificationReply notifications = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}

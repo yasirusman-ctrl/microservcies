@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package payment;
+
+service PaymentService {
+  rpc ProcessPayment(ProcessPaymentRequest) returns (PaymentReply);
+  rpc GetPayment(GetPaymentRequest) returns (PaymentReply);
+  rpc RefundPayment(RefundPaymentRequest) returns (PaymentReply);
+  rpc ListPayments(ListPaymentsRequest) returns (ListPaymentsReply);
+}
+
+message Empty {}
+
+message ProcessPaymentRequest {
+  string order_id = 1;
+  string user_id = 2;
+  double amount = 3;
+  string currency = 4;
+  PaymentMethod payment_method = 5;
+}
+
+message PaymentMethod {
+  string type = 1;
+  string last_four = 2;
+  string cardholder_name = 3;
+  string expiry = 4;
+}
+
+message GetPaymentRequest {
+  string id = 1;
+}
+
+message RefundPaymentRequest {
+  string id = 1;
+  double amount = 2;
+  string reason = 3;
+}
+
+message ListPaymentsRequest {
+  string user_id = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message PaymentReply {
+  string id = 1;
+  string order_id = 2;
+  string user_id = 3;
+  double amount = 4;
+  double refunded_amount = 5;
+  string currency = 6;
+  string status = 7;
+  PaymentMethod payment_method = 8;
+  string created_at = 9;
+  string updated_at = 10;
+}
+
+message ListPaymentsReply {
+  repeated PaymentReply payments = 1;
+  int32 total = 2;
+}

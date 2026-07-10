@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+env/
+*.pyc
+proto/*_pb2.py
+proto/*_pb2_grpc.py
