@@ -1,0 +1,106 @@
+version: "3.9"
+
+x-service-base: &service-base
+  build:
+    context: .
+    dockerfile: Dockerfile.service
+  networks:
+    - microservices-net
+  restart: unless-stopped
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - USER_SERVICE_ADDR=user:50051
+      - PRODUCT_SERVICE_ADDR=product:50052
+      - ORDER_SERVICE_ADDR=order:50053
+      - AUTH_SERVICE_ADDR=auth:50054
+      - INVENTORY_SERVICE_ADDR=inventory:50055
+      - PAYMENT_SERVICE_ADDR=payment:50056
+      - NOTIFICATION_SERVICE_ADDR=notification:50057
+      - REVIEW_SERVICE_ADDR=review:50058
+    depends_on:
+      - user
+      - product
+      - order
+      - auth
+      - inventory
+      - payment
+      - notification
+      - review
+    networks:
+      - microservices-net
+
+  user:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=user_service
+      - GRPC_PORT=50051
+    ports:
+      - "50051:50051"
+
+  product:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=product_service
+      - GRPC_PORT=50052
+    ports:
+      - "50052:50052"
+
+  order:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=order_service
+      - GRPC_PORT=50053
+    ports:
+      - "50053:50053"
+
+  auth:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=auth_service
+      - GRPC_PORT=50054
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+    ports:
+      - "50054:50054"
+
+  inventory:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=inventory_service
+      - GRPC_PORT=50055
+    ports:
+      - "50055:50055"
+
+  payment:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=payment_service
+      - GRPC_PORT=50056
+    ports:
+      - "50056:50056"
+
+  notification:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=notification_service
+      - GRPC_PORT=50057
+    ports:
+      - "50057:50057"
+
+  review:
+    <<: *service-base
+    environment:
+      - SERVICE_NAME=review_service
+      - GRPC_PORT=50058
+    ports:
+      - "50058:50058"
+
+networks:
+  microservices-net:
+    driver: bridge

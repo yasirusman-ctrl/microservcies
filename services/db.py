@@ -16,7 +16,7 @@ class InMemoryDB:
         self._persist_path: Optional[Path] = None
 
     @classmethod
-    def get(cls, name: str) -> "InMemoryDB":
+    def get_instance(cls, name: str) -> "InMemoryDB":
         with cls._lock:
             if name not in cls._instances:
                 cls._instances[name] = cls(name)
@@ -32,7 +32,7 @@ class InMemoryDB:
     def insert(self, collection: str, record_id: str, data: dict) -> dict:
         now = datetime.now(timezone.utc).isoformat()
         record = {**data, "id": record_id, "created_at": now, "updated_at": now}
-        with cls._lock:
+        with self._lock:
             if collection not in self._data:
                 self._data[collection] = {}
             self._data[collection][record_id] = record
@@ -61,7 +61,7 @@ class InMemoryDB:
             self._persist()
         return True
 
-    def list(self, collection: str, page: int = 1, page_size: int = 20) -> tuple[list[dict], int]:
+    def list_items(self, collection: str, page: int = 1, page_size: int = 20) -> tuple[list[dict], int]:
         coll = self._data.get(collection, {})
         items = list(coll.values())
         total = len(items)

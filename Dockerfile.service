@@ -1,0 +1,16 @@
+ARG SERVICE_NAME
+
+FROM python:3.11-slim AS base
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+FROM base AS service
+ARG SERVICE_NAME
+ENV SERVICE_NAME=${SERVICE_NAME}
+COPY proto/ proto/
+COPY services/ services/
+COPY .env ./
+
+EXPOSE 50051
+CMD python -m services.${SERVICE_NAME}.main

@@ -1,6 +1,22 @@
 __pycache__/
+**/__pycache__/
+*.py[cod]
 .venv/
-env/
-*.pyc
+venv/
+*.egg-info/
+dist/
+build/
+.env
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated protobuf files
 proto/*_pb2.py
 proto/*_pb2_grpc.py
+proto/*_pb2.pyi
+proto/*_pb2_grpc.pyi
+
+# Node.js
+node_modules/

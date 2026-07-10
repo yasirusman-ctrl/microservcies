@@ -18,4 +18,9 @@ for proto in $PROTO_FILES; do
         "$proto"
 done
 
+# Fix _pb2_grpc.py to use relative imports (required when proto/ is a package)
+for f in "$OUT_DIR"/*_pb2_grpc.py; do
+    sed -i 's/^import \([a-z_]*_pb2\) as/from . import \1 as/' "$f"
+done
+
 echo "Generated Python gRPC code in $OUT_DIR"
